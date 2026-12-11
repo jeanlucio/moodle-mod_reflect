@@ -68,4 +68,28 @@ final class responses_notice_test extends \advanced_testcase {
         $placeholder = s(get_string('responseplaceholder', 'mod_reflect'));
         $this->assertStringContainsString('placeholder="' . $placeholder . '"', $html);
     }
+
+    /**
+     * Each answer field is labelled by the text of its question.
+     *
+     * @return void
+     */
+    public function test_each_answer_field_is_labelled_by_its_question(): void {
+        global $OUTPUT;
+
+        $html = $OUTPUT->render_from_template('mod_reflect/view_student', [
+            'cmid' => 1,
+            'instanceid' => 1,
+            'hasquestions' => true,
+            'questions' => [
+                ['id' => 7, 'question' => 'How confident are you?', 'isnumeric' => true],
+                ['id' => 8, 'question' => 'What did you learn?', 'istext' => true],
+            ],
+        ]);
+
+        $this->assertMatchesRegularExpression('/id="reflect-question-7"[^>]*>How confident are you\?</', $html);
+        $this->assertMatchesRegularExpression('/id="reflect-question-8"[^>]*>What did you learn\?</', $html);
+        $this->assertMatchesRegularExpression('/id="reflect-slider-7"[^>]*aria-labelledby="reflect-question-7"/', $html);
+        $this->assertMatchesRegularExpression('/id="reflect-text-8"[^>]*aria-labelledby="reflect-question-8"/', $html);
+    }
 }
