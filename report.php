@@ -40,6 +40,10 @@ $PAGE->set_pagelayout('incourse');
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('responses', 'mod_reflect'));
+groups_print_activity_menu($cm, $PAGE->url);
+if (\mod_reflect\local\report_audience::is_outside_every_group($cm, $context)) {
+    echo $OUTPUT->notification(get_string('notingroup'), \core\output\notification::NOTIFY_INFO);
+}
 
 // Fetch all questions for table headers.
 $questions = $DB->get_records('reflect_questions', ['reflectid' => $instance->id], 'sortorder ASC');
@@ -48,7 +52,7 @@ $questions = $DB->get_records('reflect_questions', ['reflectid' => $instance->id
 // and user_picture() receive every name and picture field they require.
 $userfieldsapi = \core_user\fields::for_userpic();
 $userfields = $userfieldsapi->get_sql('u', false, '', '', false)->selects;
-$enrolledusers = get_enrolled_users($context, 'mod/reflect:submit', 0, $userfields);
+$enrolledusers = \mod_reflect\local\report_audience::get_students($cm, $context, $userfields);
 
 $templatedata = [
     'questions' => [],
@@ -68,11 +72,14 @@ foreach ($questions as $q) {
 }
 
 if (!empty($enrolledusers)) {
-    // Fetch all responses for this instance.
+    // Fetch only the responses of the students listed for this viewer.
+    [$usersql, $params] = $DB->get_in_or_equal(array_keys($enrolledusers), SQL_PARAMS_NAMED);
+    $params['rid'] = $instance->id;
     $sql = "SELECT r.*
               FROM {reflect_responses} r
-             WHERE r.reflectid = :rid";
-    $allresponses = $DB->get_records_sql($sql, ['rid' => $instance->id]);
+             WHERE r.reflectid = :rid
+               AND r.userid $usersql";
+    $allresponses = $DB->get_records_sql($sql, $params);
 
     // Group responses by userid.
     $responsesbyuser = [];

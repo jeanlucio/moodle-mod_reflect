@@ -139,6 +139,7 @@ final class lib_test extends advanced_testcase {
     public function test_reflect_supports(): void {
         $this->assertTrue(reflect_supports(FEATURE_MOD_INTRO));
         $this->assertTrue(reflect_supports(FEATURE_GRADE_HAS_GRADE));
+        $this->assertTrue(reflect_supports(FEATURE_GROUPS));
         $this->assertNull(reflect_supports('invalid_feature'));
     }
 

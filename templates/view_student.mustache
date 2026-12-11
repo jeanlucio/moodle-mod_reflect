@@ -61,6 +61,9 @@
     {{/intro}}
 
     {{#hasquestions}}
+        <p class="alert alert-info" role="note">
+            {{#str}} responsesvisibility, mod_reflect {{/str}}
+        </p>
         <div class="mod-reflect-questions-list">
             {{#questions}}
                 <div class="mod-reflect-question-card card mb-4" data-questionid="{{id}}">
@@ -84,7 +87,7 @@
                             <div class="mod-reflect-response-text mt-3">
                                 <textarea class="form-control mod-reflect-textarea" 
                                           id="reflect-text-{{id}}" data-questionid="{{id}}" 
-                                          rows="4" placeholder="Sua resposta...">{{text}}</textarea>
+                                          rows="4" placeholder="{{#str}}responseplaceholder, mod_reflect{{/str}}">{{text}}</textarea>
                             </div>
                         {{/istext}}
 

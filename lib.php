@@ -87,6 +87,8 @@ function reflect_supports(string $feature): mixed {
             return true;
         case FEATURE_GRADE_HAS_GRADE:
             return true;
+        case FEATURE_GROUPS:
+            return true;
         case FEATURE_BACKUP_MOODLE2:
             return true;
         case FEATURE_MOD_PURPOSE:
