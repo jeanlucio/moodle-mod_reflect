@@ -29,7 +29,7 @@ The **Reflect Activity** is a modern self-assessment plugin for Moodle. It provi
 * 🧮 **Grading Methods:** Choose between "Manual" (set maximum grade per question) or "Distribute" (divide the total activity grade equally among all questions).
 * 💬 **Global Comments:** Optional comment field for students to provide additional context.
 * 🎨 **Modern UX/UI:** Clean interface inspired by modern web forms.
-* 🔒 **Privacy API Compliant:** Full support for Moodle's Privacy API (GDPR) for data export and deletion.
+* 🔒 **Privacy API:** Full support for Moodle's Privacy API for data export and deletion.
 
 ---
 
@@ -86,7 +86,7 @@ Reflect ships with comprehensive PHPUnit tests ensuring stability across Moodle 
 | `event_test.php` | 2 | Native Moodle events triggering (course module viewed, response submitted) |
 | `external_test.php` | 3 | Web service endpoints, grading math, and session capability validations |
 | `lib_test.php` | 6 | Instance lifecycle (add, update, delete), gradebook integration and completion rules |
-| `privacy_provider_test.php` | 6 | GDPR compliance, metadata declaration, and user data deletion |
+| `privacy_provider_test.php` | 6 | Privacy API: metadata declaration and user data deletion |
 | **Total** | **19** | |
 
 **Line coverage by class (PHPUnit + Xdebug):**
@@ -143,7 +143,7 @@ A atividade **Reflect** é um plugin moderno de autoavaliação para Moodle. For
 * 🧮 **Métodos de Avaliação:** Escolha entre "Manual" (nota máxima definida por pergunta) ou "Distribuir" (divide a nota total da atividade igualmente entre as perguntas).
 * 💬 **Comentários Globais:** Campo opcional para que os estudantes adicionem contexto extra.
 * 🎨 **UX/UI Moderna:** Interface inspirada em formulários web modernos.
-* 🔒 **Conformidade com a API de Privacidade:** Suporte completo à API de Privacidade do Moodle (LGPD/GDPR) para exportação e exclusão de dados.
+* 🔒 **API de Privacidade:** Suporte completo à API de Privacidade do Moodle para exportação e exclusão de dados.
 
 ---
 
@@ -200,7 +200,7 @@ O Reflect inclui testes abrangentes em PHPUnit para garantir a estabilidade a ca
 | `event_test.php` | 2 | Disparo de eventos nativos do Moodle (visualização do módulo, submissão de respostas) |
 | `external_test.php` | 3 | Endpoints de web service, cálculos de nota e validações de capability |
 | `lib_test.php` | 6 | Ciclo de vida da instância (adicionar, atualizar, excluir), integração com gradebook e regras de conclusão |
-| `privacy_provider_test.php` | 6 | Conformidade com LGPD, declaração de metadados e exclusão de dados de usuário |
+| `privacy_provider_test.php` | 6 | API de Privacidade: declaração de metadados e exclusão de dados de usuário |
 | **Total** | **19** | |
 
 **Cobertura de linhas por classe (PHPUnit + Xdebug):**
